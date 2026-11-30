@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | World OSS</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=3">
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <form class="login-box" id="login-form">
+    <img src="logo.png" alt="World OSS" width="1460" height="417">
+    <h1>Painel</h1>
+    <label class="lbl" for="pw">Senha</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn p" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="#visao"><img src="logo.png" alt="World OSS" width="1460" height="417"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#visao" data-view="visao"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visão geral</a>
+      <a href="#pedidos" data-view="pedidos"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pedidos<i class="nb" id="nb-ship" hidden></i></a>
+      <a href="#clientes" data-view="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Clientes</a>
+      <a href="#cupons" data-view="cupons"><svg viewBox="0 0 24 24"><path d="M3 7.5V5h18v2.5a2.5 2.5 0 0 0 0 5V19H3v-6.5a2.5 2.5 0 0 0 0-5Z"/><path d="M9 9l6 6M9.5 15h0M14.5 9h0"/></svg>Cupons e promoções</a>
+    </nav>
+    <div class="side-ft">
+      <a href="/" target="_blank" rel="noopener">Ver a loja ↗</a>
+      <button type="button" id="logout">Sair</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- VISÃO GERAL -->
+    <section class="view" id="v-visao" hidden>
+      <header class="vh"><div><p class="eb">World OSS</p><h1>Visão geral</h1></div>
+        <div class="seg" id="range" role="radiogroup" aria-label="Período">
+          <button type="button" data-days="7">7 dias</button><button type="button" data-days="30" aria-checked="true">30 dias</button><button type="button" data-days="90">90 dias</button><button type="button" data-days="365">12 meses</button>
+        </div>
+      </header>
+      <div class="kpis" id="kpis"></div>
+      <div class="row2">
+        <div class="card chart-card">
+          <div class="card-hd"><h2>Receita paga por dia</h2><span class="muted" id="rev-total"></span></div>
+          <div class="chart" id="ch-rev"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h2>Para despachar</h2></div>
+          <div class="ship" id="ship"></div>
+          <div class="card-hd" style="margin-top:22px"><h2>Pedidos no período</h2></div>
+          <div id="funnel"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="card"><div class="card-hd"><h2>Por produto</h2></div><div id="b-product"></div></div>
+        <div class="card"><div class="card-hd"><h2>Por cupom</h2></div><div id="b-coupon"></div></div>
+        <div class="card"><div class="card-hd"><h2>Tamanhos mais vendidos</h2><span class="muted">peças</span></div><div id="b-size"></div></div>
+        <div class="card"><div class="card-hd"><h2>Por pagamento</h2></div><div id="b-pay"></div></div>
+        <div class="card"><div class="card-hd"><h2>Por estado</h2></div><div id="b-state"></div></div>
+        <div class="card"><div class="card-hd"><h2>Pós-venda por e-mail</h2></div><div id="emails"></div></div>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section class="view" id="v-pedidos" hidden>
+      <header class="vh"><div><p class="eb">Operação</p><h1>Pedidos</h1></div><a class="btn o" id="o-csv" href="#">Exportar CSV</a></header>
+      <div class="filters">
+        <input type="search" id="o-q" placeholder="Buscar por pedido, nome, e-mail, CPF ou rastreio" aria-label="Buscar pedidos">
+        <select id="o-status" aria-label="Pagamento"><option value="">Pagamento: todos</option><option value="paid">Pago</option><option value="awaiting_payment">Aguardando</option><option value="expired">Expirado</option><option value="failed">Recusado</option><option value="cancelled">Cancelado</option></select>
+        <select id="o-ful" aria-label="Envio"><option value="">Envio: todos</option><option value="pending">A separar</option><option value="preparing">Separando</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option></select>
+        <select id="o-coupon" aria-label="Cupom"><option value="">Cupom: todos</option></select>
+      </div>
+      <div class="card flush"><div class="tbl-wrap"><table class="tbl" id="o-tbl"><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Peças</th><th>Total</th><th>Pagamento</th><th>Envio</th></tr></thead><tbody></tbody></table></div>
+      <p class="empty" id="o-empty" hidden>Nenhum pedido com esses filtros.</p></div>
+      <div class="pager" id="o-pager"></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="view" id="v-clientes" hidden>
+      <header class="vh"><div><p class="eb">CRM</p><h1>Clientes</h1></div><a class="btn o" id="c-csv" href="#">Exportar lista</a></header>
+      <div class="chips-row" id="c-seg"></div>
+      <div class="filters"><input type="search" id="c-q" placeholder="Buscar por nome, e-mail, CPF ou telefone" aria-label="Buscar clientes"></div>
+      <p class="hint" id="c-hint"></p>
+      <div class="card flush"><div class="tbl-wrap"><table class="tbl" id="c-tbl"><thead><tr><th>Cliente</th><th>Cidade</th><th>Pedidos pagos</th><th>Total gasto</th><th>Último pedido</th><th>Segmentos</th></tr></thead><tbody></tbody></table></div>
+      <p class="empty" id="c-empty" hidden>Nenhum cliente aqui ainda.</p></div>
+    </section>
+
+    <!-- CUPONS -->
+    <section class="view" id="v-cupons" hidden>
+      <header class="vh"><div><p class="eb">Promoções</p><h1>Cupons e promoções</h1></div><button class="btn p" type="button" id="k-new">Novo cupom</button></header>
+      <div class="kpis small" id="k-kpis"></div>
+      <div class="card flush"><div class="tbl-wrap"><table class="tbl" id="k-tbl"><thead><tr><th>Cupom</th><th>Desconto</th><th>Regras</th><th>Validade</th><th>Usos</th><th>Receita gerada</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+      <p class="empty" id="k-empty" hidden>Nenhum cupom criado.</p></div>
+    </section>
+  </main>
+</div>
+
+<!-- gaveta lateral (detalhe de pedido, cliente e formulário de cupom) -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="d-title" hidden>
+  <div class="d-hd"><h2 id="d-title"></h2><button class="x" type="button" id="d-x" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="admin.js?v=6"></script>
+</body>
+</html>
